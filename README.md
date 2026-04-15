@@ -1,32 +1,30 @@
-# LeakShield
+# 🚀 LeakShield - AI Powered Data Breach Detection System
 
-LeakShield is a cybersecurity-themed breach exposure checking web application.
+LeakShield is a cybersecurity web application that analyzes whether a user's data is exposed in known public breach sources and provides risk assessment along with security recommendations.
 
-## Features
+## 🔥 Features
+- Breach Detection System
+- Risk Analysis Engine
+- Cyber-themed UI Dashboard
+- Real-time Analysis Simulation
+- Security Recommendation Module
 
-- Cyber vault intro screen
-- Home page for breach analysis
-- Analysis phase screen
-- Result dashboard
-- Manual safety guidance
-- Real breach API support using Have I Been Pwned
-- Demo fallback mode if API key is not added
+## 🛠️ Tech Stack
+- Python (Flask)
+- HTML, CSS, JavaScript
+- SQLite
+- REST API Integration
 
-## Project Pages
+## 📊 Modules
+- Breach Checker
+- Risk Engine
+- Protection Module
+- Database Logging
 
-- `/` -> Intro page
-- `/home` -> Main home page
-- `/analysis` -> Analysis animation page
-- `/result` -> Result page
-- `/manual-help` -> Manual protection page
+## ⚠️ Note
+This project uses demo data when API key is not provided.
 
-## API Endpoint
-
-- `POST /api/check-breach`
-
-### Request Body
-
-```json
-{
-  "email": "example@gmail.com"
-}
+## 📌 Future Improvements
+- Real API integration
+- Live threat monitoring
+- Advanced analytics dashboard
