@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>LeakShield - Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+</head>
+<body>
+
+<div class="result-container">
+
+    <h1>Scan Result</h1>
+
+    <div id="resultBox"></div>
+
+    <div id="riskBox"></div>
+
+    <div id="breachList"></div>
+
+    <button onclick="secure()">Secure My Device</button>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/result.js') }}"></script>
+</body>
+</html>

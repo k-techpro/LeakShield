@@ -1,0 +1,223 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #ecfaff;
+    background:
+        linear-gradient(rgba(2, 8, 23, 0.9), rgba(2, 8, 23, 0.94)),
+        url("../images/cyber-bg.jpg") no-repeat center center/cover;
+    padding: 30px;
+}
+
+.analysis-shell {
+    min-height: calc(100vh - 60px);
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.scanner-panel,
+.status-panel {
+    background: rgba(7, 16, 30, 0.7);
+    border: 1px solid rgba(0, 242, 254, 0.18);
+    border-radius: 30px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 36px rgba(0, 242, 254, 0.06);
+}
+
+.scanner-panel {
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.scanner-circle {
+    position: relative;
+    width: 330px;
+    height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scan-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 242, 254, 0.24);
+}
+
+.scan-ring-1 {
+    width: 330px;
+    height: 330px;
+    animation: spin 12s linear infinite;
+}
+
+.scan-ring-2 {
+    width: 240px;
+    height: 240px;
+    border-style: dashed;
+    animation: spinReverse 8s linear infinite;
+}
+
+.scan-core {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 242, 254, 0.22), rgba(4, 17, 31, 0.95));
+    border: 2px solid rgba(0, 242, 254, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 35px rgba(0, 242, 254, 0.15);
+    z-index: 2;
+}
+
+.scan-core img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 14px rgba(0, 242, 254, 0.45));
+}
+
+.scan-beam {
+    position: absolute;
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 242, 254, 0.12), transparent);
+    animation: beamMove 2.5s linear infinite;
+}
+
+.status-panel {
+    padding: 38px;
+}
+
+.mini-tag {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(0, 242, 254, 0.06);
+    border: 1px solid rgba(0, 242, 254, 0.25);
+    color: #8af6ff;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.status-panel h1 {
+    font-size: 42px;
+    margin-bottom: 16px;
+}
+
+.lead {
+    color: #c7dde5;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    font-size: 17px;
+}
+
+.progress-card {
+    padding: 22px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 242, 254, 0.12);
+    margin-bottom: 22px;
+}
+
+.progress-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #a8f3ff;
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #00f2fe, #2f7cf6);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.35);
+    transition: width 0.4s ease;
+}
+
+.step-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.step-card {
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 242, 254, 0.1);
+    color: #b8d6de;
+    transition: 0.25s ease;
+}
+
+.active-step {
+    border-color: rgba(0, 242, 254, 0.45);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.14);
+    color: #eefdff;
+    transform: translateY(-2px);
+}
+
+.status-box {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(0, 242, 254, 0.06);
+    border: 1px solid rgba(0, 242, 254, 0.18);
+    color: #dffcff;
+    font-size: 16px;
+}
+
+@keyframes beamMove {
+    0% { transform: translateY(-260px); }
+    100% { transform: translateY(260px); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+@media (max-width: 980px) {
+    .analysis-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .scanner-panel {
+        min-height: 420px;
+    }
+
+    .status-panel h1 {
+        font-size: 32px;
+    }
+
+    .step-grid {
+        grid-template-columns: 1fr;
+    }
+}

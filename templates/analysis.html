@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeakShield - Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analysis.css') }}">
+</head>
+<body>
+    <div class="analysis-shell">
+        <div class="scanner-panel">
+            <div class="scanner-circle">
+                <div class="scan-ring scan-ring-1"></div>
+                <div class="scan-ring scan-ring-2"></div>
+                <div class="scan-core">
+                    <img src="{{ url_for('static', filename='images/lock-icon.png') }}" alt="Lock">
+                </div>
+            </div>
+
+            <div class="scan-beam"></div>
+        </div>
+
+        <div class="status-panel">
+            <p class="mini-tag">LIVE ANALYSIS PHASE</p>
+            <h1>Running Security Intelligence Scan</h1>
+            <p class="lead">
+                LeakShield is processing known public breach exposure, evaluating exposed records,
+                and generating device safety recommendations.
+            </p>
+
+            <div class="progress-card">
+                <div class="progress-head">
+                    <span>Scan Progress</span>
+                    <span id="percentText">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress"></div>
+                </div>
+            </div>
+
+            <div class="step-grid">
+                <div class="step-card active-step" id="step1">Initializing secure scan</div>
+                <div class="step-card" id="step2">Checking breach databases</div>
+                <div class="step-card" id="step3">Evaluating exposed data</div>
+                <div class="step-card" id="step4">Calculating risk level</div>
+                <div class="step-card" id="step5">Preparing recommendations</div>
+                <div class="step-card" id="step6">Finalizing result</div>
+            </div>
+
+            <div class="status-box" id="status">Initializing secure scan...</div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+</body>
+</html>

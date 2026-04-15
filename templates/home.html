@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeakShield - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+            <span>LeakShield</span>
+        </div>
+    </header>
+
+    <main class="hero">
+        <div class="hero-left">
+            <p class="tag">AI CYBER BREACH INTELLIGENCE</p>
+            <h1>Analyze Your <span>Data Exposure</span></h1>
+            <p class="subtext">
+                Check whether your email appears in known public breach records
+                and receive actionable safety recommendations through a futuristic security dashboard.
+            </p>
+
+            <div class="input-panel">
+                <label for="email">Email Address</label>
+                <div class="input-row">
+                    <input type="email" id="email" placeholder="Enter your email address">
+                    <button onclick="analyze()">Start Scan</button>
+                </div>
+                <div id="error"></div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="security-orb">
+                <div class="orb-ring ring-1"></div>
+                <div class="orb-ring ring-2"></div>
+                <div class="orb-core">
+                    <img src="{{ url_for('static', filename='images/shield-icon.png') }}" alt="Shield">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="features">
+        <div class="feature-card">
+            <img src="{{ url_for('static', filename='images/shield-icon.png') }}" alt="Shield">
+            <h3>Breach Detection</h3>
+            <p>Checks known public breach sources for exposure evidence.</p>
+        </div>
+
+        <div class="feature-card">
+            <img src="{{ url_for('static', filename='images/lock-icon.png') }}" alt="Lock">
+            <h3>Risk Analysis</h3>
+            <p>Classifies exposed information into actionable risk levels.</p>
+        </div>
+
+        <div class="feature-card">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+            <h3>Safety Guidance</h3>
+            <p>Provides direct steps to reduce further privacy exposure.</p>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>
